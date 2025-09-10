@@ -1,6 +1,7 @@
 package com.example.EcomerceUribe.modelos;
 
 import com.example.EcomerceUribe.ayudas.Cargos;
+ WBERESCOBAR
 import com.example.EcomerceUribe.ayudas.EstadosUsuario;
 import com.example.EcomerceUribe.ayudas.Sedes;
 import com.example.EcomerceUribe.ayudas.TipoDocumento;
@@ -10,10 +11,19 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 @Entity
 @Table(name = "empleados")
+
+import com.example.EcomerceUribe.ayudas.Sedes;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="empleados")
+main
 public class Empleado {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+ WBERESCOBAR
     //Integer id
     private Integer id;
     @Enumerated(EnumType.STRING)
@@ -25,6 +35,17 @@ public class Empleado {
 
     @Enumerated(EnumType.STRING)
     @Column(name="site", nullable = false, unique = false)
+
+    private Integer id;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name="rol",nullable = false, unique = false)
+    private Cargos cargo;
+    @Column(name="salary",nullable = false, unique = false)
+    private Integer salario;
+    @Enumerated(EnumType.STRING)
+    @Column(name="site",nullable = false, unique = false)
+ main
     private Sedes sede;
 
     @OneToOne
