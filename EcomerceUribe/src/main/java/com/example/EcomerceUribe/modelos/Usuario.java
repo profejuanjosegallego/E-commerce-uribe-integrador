@@ -16,6 +16,31 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+ WBERESCOBAR
+    @Column(name="names", nullable = false, unique = false, length = 50)
+    private String nombres;
+
+    @Column(name="email", nullable = false, unique = true, length = 50)
+    private String correo;
+
+    @Column(name="password", nullable = false, unique = false, length = 10)
+    private String contraseña;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name="status", nullable = false, unique = false)
+    private EstadosUsuario estado;
+
+    @Column(name="dateBirth", nullable = true, unique = false)
+    private LocalDate fechaNacimiento;
+
+    @Column(name="idType", nullable = false, unique = false)
+    private TipoDocumento tipoDocumento;
+
+    @Column(name="Document", nullable = false, unique = true, length = 12)
+    private String documento;
+
+    //creando relaciones de 1 a 1 con Empleado
+
     @Column(name="names",nullable = false, unique = false, length = 50)
     private String nombres;
     @Column(name="email",nullable = false, unique = true, length = 50)
@@ -34,11 +59,15 @@ public class Usuario {
     private String documento;
 
     //Creando una relacion de 1 a 1 con Empleado
+ main
     @OneToOne(mappedBy = "usuario")
     @JsonBackReference(value = "relacionempleadousuario")
     private Empleado empleado;
 
     public Usuario() {
+ WBERESCOBAR
+
+ main
     }
 
     public Usuario(Integer id, String nombres, String correo, String contraseña, EstadosUsuario estado, LocalDate fechaNacimiento, TipoDocumento tipoDocumento, String documento) {

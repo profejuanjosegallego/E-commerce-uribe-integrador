@@ -6,7 +6,11 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+ WBERESCOBAR
+@Table(name = "pedidos")
+
 @Table(name="pedidos")
+ main
 public class Pedido {
 
     @Id

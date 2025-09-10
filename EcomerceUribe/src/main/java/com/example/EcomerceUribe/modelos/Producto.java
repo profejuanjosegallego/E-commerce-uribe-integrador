@@ -2,9 +2,15 @@ package com.example.EcomerceUribe.modelos;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
+ WBERESCOBAR
+import jakarta.persistence.criteria.CriteriaBuilder;
+@Entity
+@Table(name = "producto")
+
 
 @Entity
 @Table(name="productos")
+ main
 public class Producto {
 
     @Id
@@ -33,6 +39,24 @@ public class Producto {
         return id;
     }
 
+WBERESCOBAR
+    @ManyToOne
+    @JoinColumn(name = "fk_pedido", referencedColumnName = "id")
+    @JsonBackReference(value = "relacionpedidoproducto")
+    private Pedido pedido;
+
+    public Producto() {
+    }
+
+    public Producto(Integer id) {
+        this.id = id;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+ main
     public void setId(Integer id) {
         this.id = id;
     }
